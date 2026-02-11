@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+
+        
+body {
+    background-color: #ffeef2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+#main-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.gif {
+    width: 200px;
+    border-radius: 10px;
+}
+
+h1 {
+    color: #d63384;
+    font-size: 2rem;
+}
+
+.buttons {
+    margin-top: 20px;
+    position: relative;
+    height: 60px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    background-color: #ff758f;
+}
+
+#noBtn {
+    background-color: #adb5bd;
+    color: white;
+    position: absolute;
+}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="main-card">
+            <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnJndDY5ZmZxeG9qY3drMWtwNHhyaXNrNTIxMTEwODZna2d4NWFqcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Gut8LeP5yefbSdpIOr/giphy.gif" alt="Osito cariñoso" class="gif">
+            <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">¡SÍ!</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+    <script>
+
+        
+function moveButton() {
+    const btn = document.getElementById('noBtn');
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    
+    btn.style.left = `${x}px`;
+    btn.style.top = `${y}px`;
+}
+
+function celebrate() {
+    const card = document.getElementById('main-card');
+    card.innerHTML = `
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExajU4dGs5M3pzODh1MzdodjJ3b2pkbmd0aWZkNDQ1eHNhZ281djV0OSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4KifJ8v4CndAfs6Q/giphy.gif" alt="Celebración">
+        <h1>Obvio sabia que no te ibas a negar 🙈</h1>
+        <p>En el transcurso de estos días te ire dando más detalles del plan, te amo mi flaca hermosa.❤️ </p>
+    `;
+}
+    </script>
+</body>
+</html>
